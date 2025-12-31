@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Latihan Data Nilai Mahasiswa</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#dce3e6;
+    margin:0;
+    padding:30px;
+}
+
+h1{
+    font-size:42px;
+    font-weight:normal;
+    color:#444;
+    margin-bottom:20px;
+}
+
+.wrapper{
+    display:flex;
+    gap:25px;
+}
+
+.box{
+    background:#e4edd2;
+    border:1px solid #888;
+    padding:15px;
+    width:50%;
+    position:relative;
+}
+
+.label{
+    position:absolute;
+    top:-14px;
+    right:15px;
+    background:#9b7b7b;
+    color:white;
+    padding:4px 10px;
+    font-size:14px;
+}
+
+.line{
+    font-family:"Courier New", monospace;
+    font-size:14px;
+}
+
+.title{
+    text-align:center;
+    font-weight:bold;
+    margin:8px 0;
+}
+
+table{
+    width:100%;
+}
+
+td{
+    padding:6px;
+}
+
+input{
+    background:#d9e3c3;
+    border:1px solid #555;
+    padding:4px;
+}
+
+.small{ width:350px; }
+.medium{ width:350px; }
+.large{ width:350px; }
+
+button{
+    padding:6px 14px;
+    background:#ddd;
+    border:1px solid #555;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ccc;
+}
+
+.note{
+    margin-top:10px;
+    font-size:14px;
+}
+
+.output-text{
+    line-height:1.9;
+}
+</style>
+</head>
+
+<body>
+
+<h1>LATIHAN</h1>
+
+<div class="wrapper">
+
+<!-- ================= INPUT ================= -->
+<div class="box">
+    <div class="label">Input</div>
+
+    <div class="line">===============================================================================</div>
+    <div class="title">DATA NILAI MAHASISWA</div>
+    <div class="line">===============================================================================</div>
+
+    <table>
+        <tr>
+            <td>Masukan NIM</td><td>:</td>
+            <td><input id="nim" class="medium" type="text"></td>
+        </tr>
+        <tr>
+            <td>Nama Mahasiswa</td><td>:</td>
+            <td><input id="nama" class="large" type="text"></td>
+        </tr>
+        <tr>
+            <td>Nilai UTS</td><td>:</td>
+            <td><input id="uts" class="small" type="number"></td>
+        </tr>
+        <tr>
+            <td>Nilai UAS</td><td>:</td>
+            <td><input id="uas" class="small" type="number"></td>
+        </tr>
+        <tr>
+            <td>Nilai Tugas</td><td>:</td>
+            <td><input id="tugas" class="small" type="number"></td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <button onclick="proses()">Proses</button>
+                <button onclick="resetForm()">Batal</button>
+            </td>
+        </tr>
+    </table>
+
+    <div class="line">===============================================================================</div>
+
+    <div class="note">
+        UTS : 30% &nbsp; UAS : 40% &nbsp; TUGAS : 30% <br>
+        85 s/d 100 : A, 70 s/d 84 : B, 60 s/d 69 : C, 40 s/d 59 : D, E
+    </div>
+</div>
+
+<!-- ================= OUTPUT ================= -->
+<div class="box">
+    <div class="label">Output</div>
+
+    <div class="line">===============================================================================</div>
+    <div class="title">DATA NILAI MAHASISWA</div>
+    <div class="line">===============================================================================</div>
+
+    <div class="output-text">
+        NIM : <span id="o_nim"></span><br>
+        Nama Mahasiswa : <span id="o_nama"></span><br>
+        Nilai UTS : <span id="o_uts"></span><br>
+        Nilai UAS : <span id="o_uas"></span><br>
+        Nilai Tugas : <span id="o_tugas"></span><br>
+        Index : <span id="o_index"></span>
+    </div>
+
+    <div class="line">===============================================================================</div>
+</div>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+function proses(){
+    let nim = document.getElementById("nim").value;
+    let nama = document.getElementById("nama").value;
+    let uts = Number(document.getElementById("uts").value);
+    let uas = Number(document.getElementById("uas").value);
+    let tugas = Number(document.getElementById("tugas").value);
+
+    let nilaiAkhir = (uts * 0.3) + (uas * 0.4) + (tugas * 0.3);
+
+    let index = "";
+    if (nilaiAkhir >= 85) index = "A";
+    else if (nilaiAkhir >= 70) index = "B";
+    else if (nilaiAkhir >= 60) index = "C";
+    else if (nilaiAkhir >= 40) index = "D";
+    else index = "E";
+
+    document.getElementById("o_nim").innerText = nim;
+    document.getElementById("o_nama").innerText = nama;
+    document.getElementById("o_uts").innerText = uts;
+    document.getElementById("o_uas").innerText = uas;
+    document.getElementById("o_tugas").innerText = tugas;
+    document.getElementById("o_index").innerText = index;
+}
+
+function resetForm(){
+    location.reload();
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
